@@ -9,7 +9,7 @@
  *  - resolved details are TTL-cached per `place_id` so repeats never re-bill.
  */
 
-import { normaliseGooglePlace } from "./normaliser";
+import { normaliseGooglePlace } from "./normaliser.js";
 import {
   AddressProviderError,
   type AddressResolverProvider,
@@ -18,7 +18,7 @@ import {
   type DetailsRequest,
   type GooglePlaceDetails,
   type NormalisedAddress,
-} from "./types";
+} from "./types.js";
 
 export const PLACES_BASE_URL = "https://places.googleapis.com/v1";
 /** Essentials SKU fields only. Never add Pro/Enterprise fields here. */

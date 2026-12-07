@@ -12,7 +12,7 @@ import {
   type GoogleAddressComponent,
   type GooglePlaceDetails,
   type NormalisedAddress,
-} from "./types";
+} from "./types.js";
 
 const find = (
   components: readonly GoogleAddressComponent[],

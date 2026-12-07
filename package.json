@@ -1,6 +1,6 @@
 {
   "name": "@epicscrum/address-input",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Essentials-only Google Places (New) address and business lookup: adapter, SA/international normaliser and Zod contracts.",
   "type": "module",
   "sideEffects": false,
@@ -33,7 +33,8 @@
     "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+    "smoke": "node -e \"import('./dist/esm/index.js').then((m) => { if (!m.GooglePlacesDirectAdapter) process.exit(1); })\" && node -e \"import { createRequire } from 'node:module'; const req = createRequire(import.meta.url); const m = req('./dist/cjs/index.js'); if (!m.GooglePlacesDirectAdapter) process.exit(1);\"",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build && npm run smoke"
   },
   "publishConfig": {
     "access": "public"
