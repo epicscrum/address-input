@@ -46,5 +46,5 @@
     "url": "git+https://github.com/epicscrum/address-input.git"
   },
   "author": "Colin Cullis",
-  "license": "UNLICENSED"
+  "license": "MIT"
 }
